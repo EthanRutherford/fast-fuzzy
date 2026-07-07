@@ -50,8 +50,5 @@
 		"rollup": "^2.16.1",
 		"rollup-plugin-babel": "^4.4.0",
 		"rollup-plugin-copy": "^3.3.0"
-	},
-	"dependencies": {
-		"graphemesplit": "^2.4.1"
 	}
 }
