@@ -1,4 +1,6 @@
-import split from "graphemesplit";
+
+const segmenter = new Intl.Segmenter(undefined, {granularity: "grapheme"});
+const split = (str) => [...segmenter.segment(str)].map((segment) => segment.segment);
 
 const splitUnicode = (str) => str.normalize("NFKD").split("");
 
