@@ -101,6 +101,15 @@ describe("fuzzy", function() {
 			});
 		});
 
+		it("should return correct match data when returnMatchData is set", function() {
+			expect(
+				fuzzy("abcd", "abxcd", {returnMatchData: true}).match,
+			).toEqual({index: 0, length: 5});
+			expect(
+				fuzzy("exercize", "Total of the exerciize", {returnMatchData: true}).match,
+			).toEqual({index: 13, length: 9});
+		});
+
 		it("should map matches to their original positions", function() {
 			expect(fuzzy("hello", "  h..e..l..l  ..o", {returnMatchData: true})).toEqual({
 				item: "  h..e..l..l  ..o",

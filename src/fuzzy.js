@@ -40,8 +40,6 @@ function normalize(string, options) {
 	const graphemeList = options.useSeparatedUnicode ? splitUnicode(lower) : split(lower);
 
 	for (const grapheme of graphemeList) {
-		whitespaceRegex.lastIndex = 0;
-		nonWordRegex.lastIndex = 0;
 		if (options.normalizeWhitespace && whitespaceRegex.test(grapheme)) {
 			if (!lastWasWhitespace) {
 				normal.push(" ");
@@ -83,14 +81,24 @@ function walkBack(rows, scoreIndex) {
 		return {index: 0, length: 0};
 	}
 
-	let start = scoreIndex;
-	for (let i = rows.length - 2; i > 0 && start > 1; i--) {
-		const row = rows[i];
-		start = row[start] < row[start - 1] ? start : start - 1;
+	let row = rows.length - 1;
+	let col = scoreIndex;
+	while (row > 0 && col > 0) {
+		const leftCell = rows[row][col - 1];
+		const upCell = rows[row - 1][col];
+		const diagCell = rows[row - 1][col - 1];
+		if (diagCell <= leftCell && diagCell <= upCell) {
+			row--;
+			col--;
+		} else if (upCell <= leftCell) {
+			row--;
+		} else {
+			col--;
+		}
 	}
 
 	return {
-		start: start - 1,
+		start: col,
 		end: scoreIndex - 1,
 	};
 }

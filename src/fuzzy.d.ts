@@ -1,36 +1,36 @@
-declare module 'fast-fuzzy' {
+declare module "fast-fuzzy" {
 	export enum sortKind {
 		insertOrder = "insertOrder",
 		bestMatch = "bestMatch",
 	}
 
 	interface FuzzyOptions {
-		ignoreCase?: boolean,
-		ignoreSymbols?: boolean,
-		normalizeWhitespace?: boolean,
-		useDamerau?: boolean,
-		useSellers?: boolean,
-		useSeparatedUnicode?: boolean,
-		returnMatchData?: boolean,
-		sortBy?: sortKind,
+		ignoreCase?: boolean;
+		ignoreSymbols?: boolean;
+		normalizeWhitespace?: boolean;
+		useDamerau?: boolean;
+		useSellers?: boolean;
+		useSeparatedUnicode?: boolean;
+		returnMatchData?: boolean;
+		sortBy?: sortKind;
 	}
 
 	interface AdditionalOptions<T> {
-		keySelector?: (s: T) => string | string[],
-		threshold?: number,
+		keySelector?: (s: T) => string | string[];
+		threshold?: number;
 	}
 
 	export type FullOptions<T> = FuzzyOptions & AdditionalOptions<T>;
 
 	export interface MatchData<T> {
-		item: T,
-		original: string,
-		key: string,
-		score: number,
+		item: T;
+		original: string;
+		key: string;
+		score: number;
 		match: {
-			index: number,
-			length: number,
-		},
+			index: number;
+			length: number;
+		};
 	}
 
 	export function fuzzy<T extends FuzzyOptions>(term: string, candidate: string, options?: T): T["returnMatchData"] extends true ? MatchData<string> : number;
