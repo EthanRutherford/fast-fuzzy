@@ -381,7 +381,7 @@ function searchRecurse(trie, term, scoreMethods, rows, results, resultMap, optio
 			const score = 1 - (sValue / length);
 
 			if (score >= options.threshold) {
-				const match = walkBack(rows, sIndex);
+				const match = scoreMethods.walkBack(rows, sIndex);
 				const lengthDiff = Math.abs(len - term.length);
 
 				for (const candidate of node.candidates) {
