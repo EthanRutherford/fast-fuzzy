@@ -150,6 +150,16 @@ describe("search", function() {
 		);
 	});
 
+	it("should ignore match position when breaking full-string ties", function() {
+		const candidates = ["zbook", "bookz"];
+		const options = {useSellers: false};
+		expect(search("book", candidates, options)).toEqual(candidates);
+
+		const searcher = new Searcher(candidates);
+		expect(searcher.search("book", options)).toEqual(candidates);
+		expect(searcher.search("book")).toEqual(["bookz", "zbook"]);
+	});
+
 	it("should handle empty candidates", function() {
 		expect(() => search("x", [""])).not.toThrow();
 	});
